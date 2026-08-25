@@ -86,6 +86,7 @@ export default function RootLayout({
       name: "Serviços de higienização",
       itemListElement: services.map((service) => ({
         "@type": "Offer",
+        name: `Higienização de ${service.name.toLowerCase()}`,
         priceCurrency: "BRL",
         price: service.priceFrom,
         itemOffered: {
