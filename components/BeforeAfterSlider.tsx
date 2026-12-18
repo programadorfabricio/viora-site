@@ -5,10 +5,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { beforeAfterCases, type BeforeAfterCase } from "@/config/site";
 
 /**
- * O slider é o primeiro elemento visual da página (LCP). Quando as fotos
- * reais entrarem em beforeAfterCases (config/site.ts), a imagem "antes" já
- * carrega com priority — ajuste "sizes" abaixo se a largura máxima do
- * container mudar.
+ * O slider é o primeiro elemento visual da página (LCP). Hoje cada caso
+ * usa foto ilustrativa (mesma dos cards de serviço): "Depois" limpa,
+ * "Antes" com filtro/overlay de sujeira e selo "Foto ilustrativa".
+ * Quando fotos reais entrarem em beforeAfterCases (config/site.ts,
+ * beforeImage/afterImage), elas substituem a ilustrativa sem filtro nem
+ * selo, e a imagem "antes" carrega com priority — ajuste "sizes" abaixo
+ * se a largura máxima do container mudar.
  */
 const IMAGE_SIZES = "(min-width: 1024px) 1000px, 100vw";
 
@@ -22,11 +25,35 @@ const DEMO_AMPLITUDE = 16;
 const DRAG_INTENT_THRESHOLD = 8;
 
 /**
+ * Overlay de sujeira sobre a foto ilustrativa do lado "Antes": manchas
+ * suaves + véu marrom, combinado ao filtro CSS da própria imagem
+ * (escurecida, dessaturada e com sépia). É efeito visual sobre a mesma
+ * foto do "Depois" — não simula uma segunda foto de trabalho real.
+ */
+function DirtOverlay() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+      style={{
+        backgroundImage: [
+          "radial-gradient(circle at 28% 38%, rgba(52,36,18,.55), transparent 48%)",
+          "radial-gradient(circle at 74% 66%, rgba(44,32,18,.5), transparent 44%)",
+          "radial-gradient(circle at 58% 22%, rgba(60,44,20,.35), transparent 38%)",
+          "linear-gradient(150deg, rgba(74,56,28,.38), rgba(40,30,16,.45))",
+        ].join(","),
+      }}
+    />
+  );
+}
+
+/**
  * Placeholders em CSS/Tailwind que sugerem "tecido sujo" vs "tecido limpo".
+ * Só aparecem se um caso ficar sem foto real E sem foto ilustrativa.
  * TROCAR PELAS FOTOS REAIS: preencha beforeImage/afterImage em
  * config/site.ts (campo beforeAfterCases) com o caminho do arquivo em
  * /public/antes-depois/. Assim que os dois campos existirem para um caso,
- * este componente troca automaticamente o placeholder pela <Image> real.
+ * este componente troca automaticamente para a <Image> real.
  */
 function DirtyPlaceholder() {
   return (
@@ -76,6 +103,8 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
   const [showTabsFade, setShowTabsFade] = useState(false);
 
   const active = cases[activeIndex];
+  const hasRealPhotos = Boolean(active.beforeImage && active.afterImage);
+  const illustrativeImage = !hasRealPhotos ? active.illustrativeImage : null;
 
   const setPositionFromClientX = useCallback((clientX: number) => {
     const el = containerRef.current;
@@ -180,7 +209,7 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
         ref={containerRef}
         role="slider"
         tabIndex={0}
-        aria-label={`Comparação antes e depois da higienização — ${active.label}`}
+        aria-label={`Comparação antes e depois da higienização — ${active.label}${illustrativeImage ? " (foto ilustrativa)" : ""}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
@@ -254,7 +283,7 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
           }
         }}
       >
-        {active.beforeImage ? (
+        {hasRealPhotos && active.beforeImage ? (
           <Image
             src={active.beforeImage}
             alt={`${active.label} antes da higienização`}
@@ -263,12 +292,29 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
             sizes={IMAGE_SIZES}
             className="object-cover"
           />
+        ) : illustrativeImage ? (
+          <>
+            {/* Foto ilustrativa (SVG com WebP embutido, mesmo padrão dos
+                cards de serviço): <img> simples porque o otimizador do
+                Next não processa SVG sem dangerouslyAllowSVG. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={illustrativeImage}
+              alt={`${active.illustrativeAlt} — foto ilustrativa com efeito de sujeira no lado antes`}
+              width={1000}
+              height={620}
+              draggable={false}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+              style={{ filter: "brightness(0.6) saturate(0.42) sepia(0.5) contrast(0.92)" }}
+            />
+            <DirtOverlay />
+          </>
         ) : (
           <DirtyPlaceholder />
         )}
 
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-          {active.afterImage ? (
+          {hasRealPhotos && active.afterImage ? (
             <Image
               src={active.afterImage}
               alt={`${active.label} depois da higienização`}
@@ -276,10 +322,26 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
               sizes={IMAGE_SIZES}
               className="object-cover"
             />
+          ) : illustrativeImage ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={illustrativeImage}
+              alt={`${active.illustrativeAlt} — foto ilustrativa`}
+              width={1000}
+              height={620}
+              draggable={false}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+            />
           ) : (
             <CleanPlaceholder />
           )}
         </div>
+
+        {illustrativeImage && (
+          <span className="absolute right-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm md:right-4 md:top-4">
+            Foto ilustrativa
+          </span>
+        )}
 
         <span className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
           Antes
