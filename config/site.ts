@@ -276,26 +276,63 @@ export const calculatorItems: CalculatorItem[] = [
 /**
  * ANTES E DEPOIS
  * ---------------
- * Ainda não há fotos reais. Cada caso usa um placeholder gerado em CSS
- * (ver components/BeforeAfterSlider.tsx). Para trocar por fotos reais:
+ * Ainda não há fotos reais de trabalhos. Enquanto isso, cada caso usa a
+ * MESMA foto ilustrativa dos cards de serviço ("illustrativeImage", banco
+ * de imagens — ver public/servicos/CREDITOS.md): o lado "Depois" mostra a
+ * foto limpa e o lado "Antes" mostra a mesma foto com filtro/overlay de
+ * sujeira, com selo visível "Foto ilustrativa" no slider. Não é um
+ * trabalho da Viora e não deve ser apresentado como tal.
+ *
+ * Para trocar por fotos reais de um trabalho:
  * 1. Coloque os arquivos em /public/antes-depois/ (ex.: sofa-antes.jpg)
  * 2. Preencha "beforeImage" e "afterImage" abaixo com o caminho
  *    (ex.: "/antes-depois/sofa-antes.jpg")
- * 3. O componente troca automaticamente o placeholder pela <Image> real
- *    assim que os dois campos estiverem preenchidos.
+ * 3. O componente passa a usar as fotos reais (sem filtro e sem o selo
+ *    ilustrativo) assim que os dois campos estiverem preenchidos; o
+ *    "illustrativeImage" pode ficar, ele é ignorado nesse caso.
  */
 export type BeforeAfterCase = {
   id: string;
   label: string;
   beforeImage: string | null;
   afterImage: string | null;
+  illustrativeImage: string | null;
+  illustrativeAlt: string;
 };
 
 export const beforeAfterCases: BeforeAfterCase[] = [
-  { id: "sofa", label: "Sofá", beforeImage: null, afterImage: null },
-  { id: "colchao", label: "Colchão", beforeImage: null, afterImage: null },
-  { id: "poltrona", label: "Poltrona", beforeImage: null, afterImage: null },
-  { id: "carro", label: "Banco de carro", beforeImage: null, afterImage: null },
+  {
+    id: "sofa",
+    label: "Sofá",
+    beforeImage: null,
+    afterImage: null,
+    illustrativeImage: "/servicos/sofa.svg",
+    illustrativeAlt: "Aspiração de almofada sobre sofá de tecido",
+  },
+  {
+    id: "colchao",
+    label: "Colchão",
+    beforeImage: null,
+    afterImage: null,
+    illustrativeImage: "/servicos/colchao.svg",
+    illustrativeAlt: "Cama arrumada com roupa de cama branca em quarto claro",
+  },
+  {
+    id: "poltrona",
+    label: "Poltrona",
+    beforeImage: null,
+    afterImage: null,
+    illustrativeImage: "/servicos/poltrona.svg",
+    illustrativeAlt: "Poltrona de veludo verde em sala de estar",
+  },
+  {
+    id: "carro",
+    label: "Banco de carro",
+    beforeImage: null,
+    afterImage: null,
+    illustrativeImage: "/servicos/carro.svg",
+    illustrativeAlt: "Limpeza do banco e interior de um carro",
+  },
 ];
 
 /**
