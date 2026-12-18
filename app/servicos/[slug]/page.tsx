@@ -7,7 +7,7 @@ import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import FaqAccordion from "@/components/FaqAccordion";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { servicePages, getServicePage } from "@/content/services";
-import { site, cities, calculatorItems, buildWhatsAppLink } from "@/config/site";
+import { site, cities, calculatorItems, services, buildWhatsAppLink } from "@/config/site";
 
 export function generateStaticParams() {
   return servicePages.map((service) => ({ slug: service.slug }));
@@ -51,6 +51,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound();
 
   const rows = priceRows(service.serviceIds);
+  // Foto ilustrativa do serviço (banco de imagens, ver
+  // public/servicos/CREDITOS.md) — não é trabalho da Viora; o
+  // antes/depois abaixo segue reservado para fotos reais.
+  const heroService = services.find((item) => item.id === service.serviceIds[0]);
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -101,6 +105,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           >
             Pedir orçamento no WhatsApp
           </WhatsAppLink>
+
+          {heroService && (
+            <figure className="relative mt-8 overflow-hidden rounded-[22px] border-[3px] border-white/55 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={heroService.image}
+                alt={heroService.imageAlt}
+                width={1000}
+                height={620}
+                className="aspect-[16/10] w-full object-cover md:aspect-[21/9]"
+              />
+              <figcaption className="absolute bottom-4 right-4 rounded-full bg-black/70 px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
+                Foto ilustrativa
+              </figcaption>
+            </figure>
+          )}
 
           {service.beforeAfter.length > 0 && (
             <div className="mt-8">

@@ -14,18 +14,34 @@ export default function Services() {
           <Link
             key={service.id}
             href={`/servicos/${service.pageSlug}`}
-            className="flex flex-col rounded-[20px] bg-white p-6 shadow-[0_24px_60px_-34px_rgba(60,20,140,0.5)] transition hover:-translate-y-0.5"
+            className="group flex flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_24px_60px_-34px_rgba(60,20,140,0.5)] transition hover:-translate-y-0.5"
           >
-            <h3 className="text-lg font-bold text-ink">{service.name}</h3>
-            <p className="mt-2 flex-1 text-[15px] text-[#5C5478]">{service.description}</p>
-            <p className="mt-4 border-t border-lilac pt-4">
-              <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B6088]">
-                {service.priceNote}
-              </span>
-              <span className="font-display text-xl font-extrabold text-violet">
-                R$ {service.priceFrom}
-              </span>
-            </p>
+            <div className="overflow-hidden">
+              {/* Foto ilustrativa (banco de imagens, ver public/servicos/CREDITOS.md).
+                  SVG com WebP embutido: <img> simples porque o otimizador do
+                  Next não processa SVG sem dangerouslyAllowSVG. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={service.image}
+                alt={service.imageAlt}
+                width={1000}
+                height={620}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="text-lg font-bold text-ink">{service.name}</h3>
+              <p className="mt-2 flex-1 text-[15px] text-[#5C5478]">{service.description}</p>
+              <p className="mt-4 border-t border-lilac pt-4">
+                <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B6088]">
+                  {service.priceNote}
+                </span>
+                <span className="font-display text-xl font-extrabold text-violet">
+                  R$ {service.priceFrom}
+                </span>
+              </p>
+            </div>
           </Link>
         ))}
       </div>
