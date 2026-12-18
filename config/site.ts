@@ -129,6 +129,8 @@ export const services = [
     priceFrom: 130,
     priceNote: "a partir de",
     pageSlug: "higienizacao-de-sofa",
+    image: "/servicos/sofa.svg",
+    imageAlt: "Aspiração de almofada sobre sofá de tecido — foto ilustrativa",
   },
   {
     id: "poltrona",
@@ -137,6 +139,8 @@ export const services = [
     priceFrom: 70,
     priceNote: "a partir de",
     pageSlug: "higienizacao-de-poltronas-e-cadeiras",
+    image: "/servicos/poltrona.svg",
+    imageAlt: "Poltrona de veludo verde em sala de estar — foto ilustrativa",
   },
   {
     id: "cadeiras",
@@ -145,6 +149,8 @@ export const services = [
     priceFrom: 40,
     priceNote: "a partir de, cada",
     pageSlug: "higienizacao-de-poltronas-e-cadeiras",
+    image: "/servicos/cadeiras.svg",
+    imageAlt: "Cadeiras estofadas em sala de jantar — foto ilustrativa",
   },
   {
     id: "colchao",
@@ -153,6 +159,8 @@ export const services = [
     priceFrom: 110,
     priceNote: "a partir de",
     pageSlug: "higienizacao-de-colchao",
+    image: "/servicos/colchao.svg",
+    imageAlt: "Cama arrumada com roupa de cama branca em quarto claro — foto ilustrativa",
   },
   {
     id: "tapete",
@@ -161,6 +169,8 @@ export const services = [
     priceFrom: 30,
     priceNote: "a partir de, por m²",
     pageSlug: "higienizacao-de-tapetes",
+    image: "/servicos/tapete.svg",
+    imageAlt: "Aspiração de tapete estampado em sala — foto ilustrativa",
   },
   {
     id: "carro",
@@ -169,6 +179,8 @@ export const services = [
     priceFrom: 200,
     priceNote: "a partir de",
     pageSlug: "higienizacao-automotiva",
+    image: "/servicos/carro.svg",
+    imageAlt: "Limpeza do banco e interior de um carro — foto ilustrativa",
   },
 ] as const;
 
