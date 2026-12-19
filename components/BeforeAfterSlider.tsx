@@ -106,6 +106,8 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
   const hasRealPhotos = Boolean(active.beforeImage && active.afterImage);
   // Foto real única (sem foto do antes): exibida limpa dos dois lados,
   // sem efeito de sujeira, sem rótulos antes/depois, selo "Foto real".
+  // A bolinha de arrastar e a linha divisória continuam visíveis e
+  // funcionais nessa aba também (pedido do Fabricio em 2026-12-19).
   const singleRealImage = !hasRealPhotos ? active.singleRealImage ?? null : null;
   const illustrativeImage = !hasRealPhotos && !singleRealImage ? active.illustrativeImage : null;
   const simulatedImage = singleRealImage ?? illustrativeImage;
@@ -331,7 +333,7 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={simulatedImage}
-              alt={`${active.illustrativeAlt} — foto ilustrativa`}
+              alt={singleRealImage ? `${simulatedAlt} — foto real` : `${active.illustrativeAlt} — foto ilustrativa`}
               width={1000}
               height={620}
               draggable={false}
@@ -359,13 +361,11 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
           </>
         )}
 
-        {!singleRealImage && (
         <div className="absolute inset-y-0 w-[3px] bg-white" style={{ left: `${position}%` }}>
           <div className="absolute left-1/2 top-1/2 grid h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-lg font-extrabold text-violet shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
             ⇔
           </div>
         </div>
-        )}
       </div>
       {/* Única affordance de "isso arrasta" no toque: a animação de demonstração
           não roda com prefers-reduced-motion, já terminou para quem chega
