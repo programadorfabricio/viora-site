@@ -283,6 +283,11 @@ export const calculatorItems: CalculatorItem[] = [
  * sujeira, com selo visível "Foto ilustrativa" no slider. Não é um
  * trabalho da Viora e não deve ser apresentado como tal.
  *
+ * Caso intermediário (aba Colchão): existe UMA foto real do trabalho,
+ * sem foto do antes. "singleRealImage" mostra só essa foto real, limpa
+ * e sem efeito de sujeira, sem rótulos antes/depois e com selo discreto
+ * "Foto real" (decisão do Fabricio em 2026-12-19).
+ *
  * Para trocar por fotos reais de um trabalho:
  * 1. Coloque os arquivos em /public/antes-depois/ (ex.: sofa-antes.jpg)
  * 2. Preencha "beforeImage" e "afterImage" abaixo com o caminho
@@ -298,6 +303,10 @@ export type BeforeAfterCase = {
   afterImage: string | null;
   illustrativeImage: string | null;
   illustrativeAlt: string;
+  // Foto real única (sem par do antes): exibida limpa, sem efeito de
+  // sujeira e sem rótulos antes/depois, com selo "Foto real".
+  singleRealImage?: string | null;
+  singleRealAlt?: string;
 };
 
 export const beforeAfterCases: BeforeAfterCase[] = [
@@ -316,6 +325,8 @@ export const beforeAfterCases: BeforeAfterCase[] = [
     afterImage: null,
     illustrativeImage: "/servicos/colchao.svg",
     illustrativeAlt: "Cama arrumada com roupa de cama branca em quarto claro",
+    singleRealImage: "/galeria/colchao-hero.svg",
+    singleRealAlt: "Colchão de solteiro higienizado pela Viora, visto de cima sobre lona azul",
   },
   {
     id: "poltrona",
@@ -473,14 +484,27 @@ export type Review = {
 export const reviews: Review[] = [];
 
 /**
- * GALERIA DE TRABALHOS — desativado até haver fotos reais.
- * Para ativar: preencha o array abaixo com objetos
- * { image, caption } (imagens em /public/galeria/) e o componente
- * <Gallery /> passa a renderizar automaticamente.
+ * GALERIA DE TRABALHOS — só fotos REAIS de serviços da Viora.
+ * Para adicionar a próxima foto:
+ * 1. Coloque o arquivo em /public/galeria/ (ex.: sofa.svg, no mesmo
+ *    padrão dos serviços: SVG com WebP embutido)
+ * 2. Adicione um item abaixo: { image, caption, alt }
+ *    - caption: legenda curta e honesta (ex.: "Higienização de sofá"),
+ *      sem inventar cliente, bairro ou resultado
+ *    - alt: descrição real da foto para acessibilidade/SEO
+ * O componente <Gallery /> ajusta o layout sozinho (1 foto em destaque
+ * largo; várias em grade).
  */
 export type GalleryItem = {
   image: string;
   caption: string;
+  alt: string;
 };
 
-export const gallery: GalleryItem[] = [];
+export const gallery: GalleryItem[] = [
+  {
+    image: "/galeria/colchao.svg",
+    caption: "Higienização de colchão",
+    alt: "Colchão de solteiro higienizado pela Viora, visto de cima sobre lona azul",
+  },
+];

@@ -104,7 +104,12 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
 
   const active = cases[activeIndex];
   const hasRealPhotos = Boolean(active.beforeImage && active.afterImage);
-  const illustrativeImage = !hasRealPhotos ? active.illustrativeImage : null;
+  // Foto real única (sem foto do antes): exibida limpa dos dois lados,
+  // sem efeito de sujeira, sem rótulos antes/depois, selo "Foto real".
+  const singleRealImage = !hasRealPhotos ? active.singleRealImage ?? null : null;
+  const illustrativeImage = !hasRealPhotos && !singleRealImage ? active.illustrativeImage : null;
+  const simulatedImage = singleRealImage ?? illustrativeImage;
+  const simulatedAlt = singleRealImage ? active.singleRealAlt ?? active.label : active.illustrativeAlt;
 
   const setPositionFromClientX = useCallback((clientX: number) => {
     const el = containerRef.current;
@@ -209,7 +214,7 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
         ref={containerRef}
         role="slider"
         tabIndex={0}
-        aria-label={`Comparação antes e depois da higienização — ${active.label}${illustrativeImage ? " (foto ilustrativa)" : ""}`}
+        aria-label={`Comparação antes e depois da higienização — ${active.label}${singleRealImage ? " (foto real de trabalho da Viora)" : illustrativeImage ? " (foto ilustrativa)" : ""}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
@@ -292,22 +297,22 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
             sizes={IMAGE_SIZES}
             className="object-cover"
           />
-        ) : illustrativeImage ? (
+        ) : simulatedImage ? (
           <>
             {/* Foto ilustrativa (SVG com WebP embutido, mesmo padrão dos
                 cards de serviço): <img> simples porque o otimizador do
                 Next não processa SVG sem dangerouslyAllowSVG. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={illustrativeImage}
-              alt={`${active.illustrativeAlt} — foto ilustrativa com efeito de sujeira no lado antes`}
+              src={simulatedImage}
+              alt={singleRealImage ? `${simulatedAlt} — foto real` : `${simulatedAlt} — foto ilustrativa com efeito de sujeira no lado antes`}
               width={1000}
               height={620}
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-              style={{ filter: "brightness(0.6) saturate(0.42) sepia(0.5) contrast(0.92)" }}
+              style={singleRealImage ? undefined : { filter: "brightness(0.6) saturate(0.42) sepia(0.5) contrast(0.92)" }}
             />
-            <DirtOverlay />
+            {!singleRealImage && <DirtOverlay />}
           </>
         ) : (
           <DirtyPlaceholder />
@@ -322,10 +327,10 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
               sizes={IMAGE_SIZES}
               className="object-cover"
             />
-          ) : illustrativeImage ? (
+          ) : simulatedImage ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
-              src={illustrativeImage}
+              src={simulatedImage}
               alt={`${active.illustrativeAlt} — foto ilustrativa`}
               width={1000}
               height={620}
@@ -337,24 +342,30 @@ export default function BeforeAfterSlider({ cases = beforeAfterCases }: { cases?
           )}
         </div>
 
-        {illustrativeImage && (
+        {simulatedImage && (
           <span className="absolute right-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm md:right-4 md:top-4">
-            Foto ilustrativa
+            {singleRealImage ? "Foto real" : "Foto ilustrativa"}
           </span>
         )}
 
-        <span className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
-          Antes
-        </span>
-        <span className="absolute bottom-4 right-4 rounded-full bg-white px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink">
-          Depois
-        </span>
+        {!singleRealImage && (
+          <>
+            <span className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
+              Antes
+            </span>
+            <span className="absolute bottom-4 right-4 rounded-full bg-white px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink">
+              Depois
+            </span>
+          </>
+        )}
 
+        {!singleRealImage && (
         <div className="absolute inset-y-0 w-[3px] bg-white" style={{ left: `${position}%` }}>
           <div className="absolute left-1/2 top-1/2 grid h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-lg font-extrabold text-violet shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
             ⇔
           </div>
         </div>
+        )}
       </div>
       {/* Única affordance de "isso arrasta" no toque: a animação de demonstração
           não roda com prefers-reduced-motion, já terminou para quem chega
