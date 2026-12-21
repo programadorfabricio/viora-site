@@ -4,11 +4,11 @@ const precos: InstitutionalPageContent = {
   slug: "precos",
   metaTitle: "Preços de Higienização de Estofados em Paulínia | Viora Higienização",
   metaDescription:
-    "Tabela de preços de sofá, colchão, poltrona, cadeira, tapete e interior automotivo. Valores de lançamento, com orçamento fechado antes de começar o serviço.",
+    "Tabela de preços de sofá, colchão, poltrona, cadeira, tapete e interior automotivo. Faixas de valor por serviço, com orçamento fechado antes de começar o serviço.",
   eyebrow: "Preços",
   h1: "Sem surpresa no fim do serviço.",
   lead:
-    "Valores de lançamento, com orçamento fechado antes de começar. Manda uma foto no WhatsApp que o valor exato sai na hora, depois de ver o tecido e o estado da peça.",
+    "Faixas de valor por serviço, com orçamento fechado antes de começar. Manda uma foto no WhatsApp que o valor exato sai na hora, depois de ver o tecido e o estado da peça.",
   sections: [
     {
       title: "O que faz o preço variar",
