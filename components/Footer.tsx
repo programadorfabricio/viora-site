@@ -81,9 +81,19 @@ export default function Footer() {
             <br />
             {site.address.locality}, {site.address.region} · {site.phoneDisplay}
           </p>
-          <Link href="/politica-de-privacidade" className="font-semibold hover:text-white">
-            Política de Privacidade
-          </Link>
+          <div className="flex flex-col items-center gap-2 sm:items-end">
+            <Link href="/politica-de-privacidade" className="font-semibold hover:text-white">
+              Política de Privacidade
+            </Link>
+            <a
+              href="https://fhdigitalmarketing.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              Site por FH Digital
+            </a>
+          </div>
         </div>
       </div>
     </footer>
